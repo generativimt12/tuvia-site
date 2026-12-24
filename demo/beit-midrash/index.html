@@ -435,7 +435,7 @@ footer .mold{--crh:36px}
   <div class="wrap">
     <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span><span><b>נצח ישראל</b><small>קהילת ״אדרת אליהו״ · מיצד</small></span></a>
     <nav class="links" id="links" aria-label="ניווט ראשי">
-      <a href="#home">דף הבית</a><a href="#schedule">סדר היום</a><a href="#about">אודות</a><a href="#lessons">שיעורים</a><a href="#events">אירועים ושמחות</a><a href="#donate">תרומות</a><a href="#contact">יצירת קשר</a><a href="#login">כניסת חברים</a>
+      <a href="#home">דף הבית</a><a href="#schedule">סדר היום</a><a href="#about">אודות</a><a href="#lessons">שיעורים</a><a href="#events">אירועים ושמחות</a><a href="#donate">תרומות</a><a href="#contact">יצירת קשר</a>
     </nav>
     <button class="iconbtn" id="plbtn" type="button" aria-label="רשימת ההשמעה שלי">הרשימה<span class="mine"> שלי</span> <b id="count">0</b></button>
     </div>
@@ -459,7 +459,7 @@ footer .mold{--crh:36px}
       <p class="meta">יהושע א׳, ח׳</p>
       <p class="zman">ק״ק מיצד · זמן חורף תשפ״ז</p>
       <p class="date" data-today></p>
-      <div class="acts"><a class="btn main" href="#schedule">סדר היום</a><a class="btn" href="#lessons">לשיעורים</a><a class="btn" href="#login">כניסת חברים</a></div>
+      <div class="acts"><a class="btn main" href="#schedule">סדר היום</a><a class="btn" href="#lessons">לשיעורים</a></div>
     </div>
   </div>
 
@@ -582,25 +582,6 @@ footer .mold{--crh:36px}
       <p class="note" id="cnote" role="status" hidden></p>
     </form>
     <div style="display:grid;gap:20px"><div class="panel"><h2>פרטים</h2><p style="margin-top:12px"><strong>דוא״ל:</strong> <span class="num">aderet1560@gmail.com</span><br><strong>כתובת:</strong> נחל ערוגות, מיצד, מיקוד 9096500</p><p style="margin-top:12px"><strong>בית הוראה:</strong> על ידי מורינו הרב שליט״א, פעיל בכל שעות היום בתיאום מראש בטלפון <span class="num">052-7630549</span></p></div><div class="map"><span>נחל ערוגות, מיצד<br><small>כאן תוטמע מפה</small></span></div></div>
-  </section>
-</div>
-
-<!-- כניסת חברים -->
-<div data-view="login" hidden>
-  <div class="pagehead wrap"><h1 class="gold">כניסת חברים</h1><div class="divider" aria-hidden="true"><span class="orn o-fl flip"></span><span class="orn o-fl"></span></div></div>
-  <section class="wrap" style="padding-bottom:90px">
-    <form class="wood loginbox" id="loginform" novalidate><span class="orn o-co c tr" aria-hidden="true"></span><span class="orn o-co c tl" aria-hidden="true"></span><span class="orn o-co c br" aria-hidden="true"></span><span class="orn o-co c bl" aria-hidden="true"></span>
-      <h2>התחברות</h2>
-      <label class="field" style="margin-top:16px">שם משתמש<input id="lu" autocomplete="username" autocapitalize="none" required></label>
-      <label class="field">סיסמה<input id="lp" type="password" autocomplete="current-password" required></label>
-      <button class="btn main">כניסה</button>
-      <p class="note" id="lnote" role="alert" hidden></p>
-      <p style="margin-top:18px;font-size:.95rem">חברים חדשים מצטרפים באישור מנהל בלבד.</p>
-    </form>
-    <div class="wood loginbox" id="loggedin" hidden><span class="orn o-co c tr" aria-hidden="true"></span><span class="orn o-co c tl" aria-hidden="true"></span><span class="orn o-co c br" aria-hidden="true"></span><span class="orn o-co c bl" aria-hidden="true"></span>
-      <h2 id="whoami"></h2>
-      <p class="acts" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><a class="btn main" href="#members">לאזור האישי</a><a class="btn" href="/admin/" id="adminlink" hidden>ניהול האתר</a><button class="btn" type="button" id="logout">יציאה</button></p>
-    </div>
   </section>
 </div>
 
@@ -907,15 +888,8 @@ $('#contactform').addEventListener('submit',async e=>{e.preventDefault();const n
  if(!LIVE){n.textContent='זוהי הדגמה: הפנייה לא נשלחה.';return}
  try{await api('/api/contact',{method:'POST',body:{name:$('#cname').value,phone:$('#cphone').value,msg:$('#cmsg').value,website:$('#cweb').value}});n.textContent='תודה, הפנייה התקבלה. נחזור אליכם בהקדם.';e.target.reset()}catch(err){n.textContent=err.message}});
 
-/* ===== אזור אישי והתחברות ===== */
+/* ===== אזור אישי ===== */
 const read=new Set(store.get('bm-read'));let tab='הודעות';
-function authUI(){const a=$('#links a[href="#login"],#links a[href="#members"]');
- [a,...$$('.hero .acts a[href="#login"],.hero .acts a[href="#members"]')].filter(Boolean).forEach(x=>{x.textContent=ME?'האזור האישי':'כניסת חברים';x.setAttribute('href',ME?'#members':'#login')});
- $('#loginform').hidden=!!ME;$('#loggedin').hidden=!ME;if(ME){$('#whoami').textContent='שלום, '+(ME.name||ME.username);$('#adminlink').hidden=ME.role!=='admin'}}
-$('#loginform').addEventListener('submit',async e=>{e.preventDefault();const n=$('#lnote');n.hidden=false;n.textContent='מתחבר…';
- if(!LIVE){n.textContent='ההתחברות זמינה רק כשהאתר רץ על השרת.';return}
- try{const r=await api('/api/login',{method:'POST',body:{username:$('#lu').value,password:$('#lp').value}});ME=r.user;CSRF=r.csrf;MD=null;$('#lp').value='';n.hidden=true;authUI();location.hash='members'}catch(err){n.textContent=err.message}});
-$('#logout').onclick=async()=>{try{await api('/api/logout',{method:'POST'})}catch(e){}ME=null;MD=null;CSRF='';authUI();location.hash='home'};
 async function members(){
  if(!ME){location.hash='login';return}
  if(!MD){try{MD=await api('/api/member')}catch(e){ME=null;authUI();location.hash='login';return}}
@@ -1003,7 +977,7 @@ const ANCH=['about','announcements'];
 function route(first){const raw=location.hash.slice(1);let h=raw,sec=null;if(ANCH.includes(raw)){sec=raw;h='home'}if(!$(`[data-view="${h}"]`))h='home';view=h;
  $$('[data-view]').forEach(v=>v.hidden=v.dataset.view!==h);
  const cur=sec||raw;
- $$('#links a').forEach(a=>{const f=a.getAttribute('href');(f==='#'+cur||(!sec&&h==='members'&&f==='#login')||(!sec&&raw===''&&f==='#home'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ $$('#links a').forEach(a=>{const f=a.getAttribute('href');(f==='#'+cur||(!sec&&raw===''&&f==='#home'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  $('#plbtn').hidden=h!=='lessons';if(h!=='lessons'&&!$('#drawer').hidden)openList(false);
  if(h==='members')members();
  if(sec){measure();requestAnimationFrame(()=>{const el=$('#'+sec);if(el&&!el.hidden)scrollTo({top:el.getBoundingClientRect().top+scrollY-$('.nav').offsetHeight-60,behavior:'smooth'})});return}
@@ -1011,7 +985,7 @@ function route(first){const raw=location.hash.slice(1);let h=raw,sec=null;if(ANC
  measure()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&ANCH.includes(a.hash.slice(1))&&a.hash===location.hash){e.preventDefault();route()}});
 addEventListener('hashchange',route);
-drawAnn();drawSched();drawZmanim();drawNext();drawRail();drawLatest();drawList();drawCats();results();events();authUI();route(true);
+drawAnn();drawSched();drawZmanim();drawNext();drawRail();drawLatest();drawList();drawCats();results();events();route(true);
 let dk=Z.dateOf().d;setInterval(()=>{drawNext();const n=Z.dateOf().d;if(n!==dk){dk=n;drawSched();drawZmanim()}},30000);
 document.fonts&&document.fonts.ready.then(measure);
 })();
