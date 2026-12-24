@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>היכל הדעת</title>
+<meta name="claude:search" content="אתר אינטראקטיבי בעברית על בית המקדש והר הבית: מודל תלת־ממדי לפי מידות המקורות, שבו לחיצה על כל פרט פותחת הסבר ומקורות, לוח עבודה יומי של מנהלת המקדש לפי הלוח העברי, ואנציקלופדיה עם חיפוש. מראה: אבן לבנה, זהב, תכלת וארגמן. דומה לסיור וירטואלי במוזיאון.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body data-view="model">
+<header>
+  <a class="brand" href="#model"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6v28M12 34h16M8 12c0 9 5 13 12 13s12-4 12-13M13 12c0 5 3 8 7 8s7-3 7-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>היכל הדעת</span></a>
+  <nav aria-label="ראשי"><a href="#model">המודל</a><a href="#today">מנהלת המקדש</a><a href="#encyclopedia">אנציקלופדיה</a><a href="#about">על האתר</a></nav>
+</header>
+<main>
+<section id="v-model" class="view">
+  <div id="stage" tabindex="-1"></div>
+  <div id="tags" aria-hidden="true"></div>
+  <div id="tip" hidden></div>
+  <div id="load"><h1>בית המקדש והר הבית</h1><p>המודל נבנה לפי מידות משנה מידות והרמב״ם. לחיצה על כל פרט פותחת את ההסבר והמקורות.</p><div class="bar"><i id="loadbar"></i></div><p id="loadmsg">טוען את המודל</p></div>
+  <aside id="panel" aria-live="polite"><button id="grip" aria-label="פתיחה וסגירה של הלוח"></button><div id="pin"></div></aside>
+  <div id="tour" hidden></div>
+  <div id="walkhud" hidden><p>גוררים כדי להביט. חיצים או W A S D להליכה.</p><button id="walkend">סיום ההליכה</button><div id="stick" aria-hidden="true"><i></i></div></div>
+  <div id="tools">
+    <div class="row"><button id="b-home">מבט כללי</button><button id="b-cut" aria-pressed="false">פנים ההיכל</button><button id="b-roofs" aria-pressed="false">הסרת גגות</button><button id="b-people" aria-pressed="true">דמויות</button><button id="b-tags" aria-pressed="true">שמות</button><button id="b-walk">הליכה בהר הבית</button>
+    <label class="sel"><span class="vh">סיור מודרך</span><select id="b-tour"><option value="">סיור מודרך</option></select></label></div>
+    <label class="sun"><span>שעה</span><input id="light" type="range" min="0" max="1439" step="5" value="690" aria-label="שעת היום במודל"><output id="lightout"></output></label>
+  </div>
+</section>
+<section id="v-today" class="view"></section>
+<section id="v-encyclopedia" class="view"></section>
+<section id="v-about" class="view">
+  <div class="band head"><h1>על האתר</h1><p>היכל הדעת מציג את בית המקדש כאילו הוא עומד ופועל: המבנה, סדר היום, הקרבנות והמעמדים. זו הדמיה לימודית.</p></div>
+  <div class="band cols">
+    <article><h2>מאין המידות</h2><p>המודל בנוי ביחידה אחת: אמה. הוא הולך אחר הרמב״ם בהלכות בית הבחירה, שיסודו במשנה מידות. סכומי האורך (187), הרוחב (135) והגובה (100) מתקבלים בו מאותם מרכיבים שמונה הרמב״ם.</p><p>לשון הרמב״ם מובאת במלואה ליד הפריטים, ממהדורה דיגיטלית פתוחה שמקורה בספריא. מראי המקום לתנ״ך, למשנה ולגמרא מובאים כהפניה בלבד.</p></article>
+    <article><h2>מה שוחזר</h2><p>המקורות מוסרים את מידות הבית והעזרה, אך לא את הכול. הדברים האלה הם שחזור, ומסומנים כך בכל פריט:</p><ul><li>עיטורי החזית, העמודים ולוחות הזהב</li><li>גובה החומות והמגדלים</li><li>מידות הלשכות ומקומן המדויק לאורך הכתלים</li><li>המרחקים המדויקים מן העזרה לחומות הר הבית</li><li>העיר, ההרים והצמחייה</li></ul></article>
+    <article><h2>מחלוקות שהוכרעו לצורך ההצגה</h2><ul><li>הלשכות: כרמב״ם, גזית, גולה ועץ בצפון; מלח, פרווה ומדיחין בדרום. בנוסח המשנה המצוי הסדר הפוך.</li><li>שערי העזרה: שבעה, ולא שלושה עשר.</li><li>קני המנורה: ישרים.</li></ul></article>
+    <article><h2>שעות וקרבנות</h2><p>התאריך העברי וזמני הנץ והשקיעה מחושבים לירושלים. השעות הן זמניות. סדר העבודות מפורש ברמב״ם; שעה שאינה מפורשת מסומנת "בקירוב".</p><p>ביום שלושים לחודש, שהוא ראש חודש ראשון, לא מוצג קרבן מוסף, מפני שהדבר תלוי בקידוש החודש.</p></article>
+    <article class="wide"><h2>לפני הסתמכות על התוכן</h2><p>ההסברים הקצרים ומראי המקום טעונים הגהה של תלמיד חכם הבקי בסדר קדשים. האתר אינו מקור להוראה: בכל שאלה למעשה, ובכלל זה בענייני הר הבית בזמן הזה, יש לפנות לרב מוסמך.</p></article>
+  </div>
+</section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
+
+<!-- Injection By NetFree -->
+<script src="//netfree.link/injection-script/go-payment.js" type="text/javascript" async ></script>
+<script src="//netfree.link/injection-script/popup-card-init.js" type="text/javascript" async ></script>
