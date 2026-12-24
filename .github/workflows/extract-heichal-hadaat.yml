@@ -1,0 +1,64 @@
+name: Extract Heichal Hadaat ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP while preserving folders
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import shutil
+
+          archive = Path("היכל הדעת.zip")
+          target = Path("heichal-hadaat")
+          temp = Path("/tmp/heichal-hadaat-extract")
+
+          if not archive.is_file():
+              raise SystemExit("הקובץ היכל הדעת.zip לא נמצא בשורש המאגר")
+          if target.exists():
+              raise SystemExit("התיקייה heichal-hadaat כבר קיימת; לא בוצע שינוי כדי לא לדרוס קבצים")
+
+          temp.mkdir(parents=True, exist_ok=True)
+          with ZipFile(archive) as z:
+              names = [n for n in z.namelist() if n and not n.startswith("/") and ".." not in Path(n).parts]
+              if not names:
+                  raise SystemExit("ה-ZIP ריק או שאין בו נתיבים בטוחים")
+              roots = {Path(n).parts[0] for n in names}
+              strip_root = len(roots) == 1 and all(len(Path(n).parts) > 1 or n.endswith("/") for n in names)
+              for name in names:
+                  parts = Path(name).parts
+                  if strip_root and parts and parts[0] in roots:
+                      parts = parts[1:]
+                  if not parts:
+                      continue
+                  out = temp.joinpath(*parts)
+                  if name.endswith("/"):
+                      out.mkdir(parents=True, exist_ok=True)
+                      continue
+                  out.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(name) as src, out.open("wb") as dst:
+                      shutil.copyfileobj(src, dst)
+
+          if not any(temp.iterdir()):
+              raise SystemExit("לא נמצאו קבצים לחילוץ")
+          shutil.move(str(temp), str(target))
+          PY
+
+      - name: Commit extracted website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add heichal-hadaat
+          git commit -m "Extract Heichal Hadaat website from ZIP"
+          git push
